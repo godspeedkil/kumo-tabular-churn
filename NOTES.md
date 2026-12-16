@@ -20,9 +20,9 @@ Reasoning: same official code and weights, so results should be close to the pap
 
 Assumption to check: whether Lite is representative of the full TabArena benchmark.
 
-### 2. Column-order sensitivity on Telco (original order + 8 shuffles)
+### 2. Column-order sensitivity on Telco (original order, a repeat, and 8 shuffles)
 
-Metric: share of test customers whose predicted class changes in at least one of the 8 shuffles, relative to the original order (the definition used by the Causilo report). Also reported: mean and maximum absolute change in churn probability per customer across the shuffles.
+Metric: share of test customers whose predicted class changes in at least one of the 8 shuffles, relative to the original order (the definition used by the Causilo report, sec. 3). A second run in the original order measures run-to-run variation, so flips from nondeterminism are not counted as order effects. Also reported: the relative error range of 1 − AUC across orders (a single value, since there is one split), and the mean and maximum absolute change in churn probability per customer across the shuffles.
 
 | Model | Predicted customers with a flip | Predicted probability change | Anchor |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Scope: Kumo-L and Causilo 1.5 on GPU and CPU; LightGBM on CPU only, since LightG
 | Model / device | Predicted | Reasoning | Assumption to check |
 |---|---|---|---|
 | Kumo-L, GPU (5090, fp16) | ~50 ms | Total time dominated by overhead: ~10,000 GPU kernel launches (~30 layers x ~20 ops x 16 estimators) at ~5 µs each, plus a few ms of Python preprocessing | Launch count and per-launch cost; whether the 16 estimators run in parallel or one after another; whether WSL2 adds measurable per-launch overhead |
-| Kumo-L, CPU (fp32) | ~70–300 ms | Baseline: 2 ops x 214M params ≈ 0.43 billion ops per estimator; x 16 estimators ≈ 6.9 billion ops; at ~100 billion ops/s on a desktop CPU ≈ 70 ms. Upper end assumes the table encoder's per-cell computation is repeated across all 19 cells while the ICL transformer runs once per row; the actual multiplier depends on the architecture and how much computation is shared. Parameter count is only a proxy for operation count | How the 214M parameters split between table encoder and ICL transformer; effective CPU throughput; thread count |
+| Kumo-L, CPU (fp32) | ~100–400 ms | Per row and estimator: ICL transformer layers ≈ 2 × 204M params ≈ 0.41 billion ops (95.3% of 213.67M, Kumo Table 1); attention to the ~5,600 cached context rows ≈ 2 × 2 × 5,600 × 1,024 width × 24 layers ≈ 0.55 billion ops; table encoder ≈ 2 × 10M params × 19 cells ≈ 0.38 billion ops. Total ≈ 1.3 billion ops × 16 estimators ≈ 21 billion ops ≈ 210 ms at ~100 billion ops/s. Range covers effective CPU throughput of ~50–200 billion ops/s | Effective CPU throughput and thread count; whether the encoder's per-cell work matches its parameter count; whether the 16 estimators run one after another |
 | Causilo 1.5, GPU (fp16) | ~15–50 ms (rough guess) | Uses 4 estimators by default for classification vs Kumo-L's 16 (Causilo report, sec. 4.2), but architecture, batching and memory behavior may matter more than estimator count | Launch count; whether Causilo supports a cached context for prediction; whether WSL2 adds measurable per-launch overhead |
 | Causilo 1.5, CPU (fp32) | ~20–300 ms (rough guess) | Baseline: 2 ops x 275M params x 4 estimators ≈ 2.2 billion ops ≈ 22 ms at ~100 billion ops/s; upper end if its per-cell encoder computation dominates (it encodes each cell individually across 8 blocks) | Same as Kumo |
 | Tuned LightGBM, CPU | ~1 ms | ~1,000 trees x ~8 levels = ~8,000 comparisons (microseconds); the rest is Python/pandas overhead | Number of trees after tuning; overhead per call |
@@ -135,7 +135,7 @@ Assumptions to check: actual batch throughput on my hardware; hourly instance pr
 ### Model configurations
 
 - Kumo-L: 16 estimators, FP16 on GPU (the paper's TabArena setting, sec. 6 Protocol).
-- Causilo 1.5: 4 estimators, the default for classification according to the Causilo report (sec. 4.2). The report also times 1, 2 and 8 estimators; only the 4-estimator figures are used as anchors here.
+- Causilo 1.5: 4 estimators, the default for classification according to the Causilo report (sec. 4.2), except in the column-order test (#2), which uses 8 to match the report's protocol (sec. 3). The report also times 1, 2 and 8 estimators; only the 4-estimator figures are used as anchors here.
 
 ### Timing boundaries
 
