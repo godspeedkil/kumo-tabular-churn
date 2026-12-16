@@ -55,9 +55,9 @@ Scope: Kumo-L and Causilo 1.5 on GPU and CPU; LightGBM on CPU only, since LightG
 
 | Model / device | Predicted | Reasoning | Assumption to check |
 |---|---|---|---|
-| Kumo-L, GPU (5090, fp16) | ~50 ms | Total time dominated by overhead: ~10,000 GPU kernel launches (~30 layers x ~20 ops x 16 estimators) at ~5 µs each, plus a few ms of Python preprocessing | Launch count and per-launch cost; whether the 16 estimators run in parallel or one after another |
+| Kumo-L, GPU (5090, fp16) | ~50 ms | Total time dominated by overhead: ~10,000 GPU kernel launches (~30 layers x ~20 ops x 16 estimators) at ~5 µs each, plus a few ms of Python preprocessing | Launch count and per-launch cost; whether the 16 estimators run in parallel or one after another; whether WSL2 adds measurable per-launch overhead |
 | Kumo-L, CPU (fp32) | ~70–300 ms | Baseline: 2 ops x 214M params ≈ 0.43 billion ops per estimator; x 16 estimators ≈ 6.9 billion ops; at ~100 billion ops/s on a desktop CPU ≈ 70 ms. Upper end assumes the table encoder's per-cell computation is repeated across all 19 cells while the ICL transformer runs once per row; the actual multiplier depends on the architecture and how much computation is shared. Parameter count is only a proxy for operation count | How the 214M parameters split between table encoder and ICL transformer; effective CPU throughput; thread count |
-| Causilo 1.5, GPU (fp16) | ~15–50 ms (rough guess) | Uses 4 estimators by default for classification vs Kumo-L's 16 (Causilo report, sec. 4.2), but architecture, batching and memory behavior may matter more than estimator count | Launch count; whether Causilo supports a cached context for prediction |
+| Causilo 1.5, GPU (fp16) | ~15–50 ms (rough guess) | Uses 4 estimators by default for classification vs Kumo-L's 16 (Causilo report, sec. 4.2), but architecture, batching and memory behavior may matter more than estimator count | Launch count; whether Causilo supports a cached context for prediction; whether WSL2 adds measurable per-launch overhead |
 | Causilo 1.5, CPU (fp32) | ~20–300 ms (rough guess) | Baseline: 2 ops x 275M params x 4 estimators ≈ 2.2 billion ops ≈ 22 ms at ~100 billion ops/s; upper end if its per-cell encoder computation dominates (it encodes each cell individually across 8 blocks) | Same as Kumo |
 | Tuned LightGBM, CPU | ~1 ms | ~1,000 trees x ~8 levels = ~8,000 comparisons (microseconds); the rest is Python/pandas overhead | Number of trees after tuning; overhead per call |
 | Default / 10-trial LightGBM, CPU | ~1 ms | Default uses 100 trees, so even less tree work; Python/pandas overhead dominates | Overhead per call |
@@ -108,6 +108,7 @@ Assumptions to check: actual batch throughput on my hardware; hourly instance pr
 
 ## Measurement plan
 
+- CPU runs use a fixed, recorded thread count and core type. The Core Ultra 9 285K mixes 8 performance and 16 efficiency cores (24 threads), so unpinned runs can vary depending on which cores they land on. Under WSL2, physical core placement is managed by Windows and cannot be pinned; variation is reported across 3 repeats.
 - Same data splits and preprocessing for every model.
 - Fitting and tuning time is compute only. Weight download and installation are recorded separately; downloads are a one-time cost if cached.
 - Cost per million comes from measured prediction throughput with the context already processed (cached where the model supports it), never from fit + predict timings or parameter-count estimates: (measured prediction seconds per million rows / 3,600) × hourly instance price, using dated on-demand cloud prices for named instance types, with the hardware reported next to each result.
