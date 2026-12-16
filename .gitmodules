@@ -1,0 +1,3 @@
+[submodule "third_party/structured-data-models"]
+	path = third_party/structured-data-models
+	url = https://github.com/NVIDIA/structured-data-models
