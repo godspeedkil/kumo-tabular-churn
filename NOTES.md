@@ -16,9 +16,9 @@ Written 2026-12-15, revised 2026-12-16 after review feedback; before any runs.
 | Kumo-M | ~1900, rank below L | ~1900 (est. from Fig. 5); rank 3 (Table 4) |
 | Kumo-L | ~1960, inside [1862, 2124] | 1962 [1862, 2124] (Table 4); rank 1 |
 
-Reasoning: same official code and weights, so results should be close to the paper. Fewer splits in Lite mean wider uncertainty, but not necessarily a shift in either direction. S→M gain should be larger than M→L as returns diminish and the models approach the data's irreducible error. Intervals on Lite will be wider than the paper's. I expect the S < M < L order to hold, but L's lead over LimiX-2 to remain within uncertainty, as the paper itself reports (49% head-to-head win rate).
+Reasoning: same official code and weights, so results should be close to the paper. Fewer splits in Lite mean wider uncertainty, but not necessarily a shift in either direction. S→M gain should be larger than M→L as returns diminish and the models approach the data's irreducible error. Intervals on Lite will be wider than the paper's. I expect the S < M < L order to hold, but L's lead over LimiX-2 to remain within uncertainty, as the paper itself reports (49% head-to-head win rate). Elo is relative to the comparison pool: if my evaluation includes entries added after TabArena v0.1.9.8 (such as Causilo 1.5), Kumo's Elo and rank will shift even if its own results match the paper's. The Causilo report's pool, for example, puts Kumo-L at 1970 rather than 1962 (Causilo report, Fig. 6).
 
-Assumption to check: whether Lite is representative of the full TabArena benchmark.
+Assumption to check: whether Lite is representative of the full TabArena benchmark. Whether the TabArena evaluation can be pinned to the v0.1.9.8 comparison pool used in the paper.
 
 ### 2. Column-order sensitivity on Telco (original order, a repeat, and 8 shuffles)
 
