@@ -159,4 +159,6 @@ Assumptions to check: actual batch throughput on my hardware; hourly instance pr
 
 ## Surprises
 
+- Size scaling did not show diminishing returns on TabArena-Lite: M→L (+158 Elo) was a larger step than S→M (+123), against prediction #1.
+
 ## Lessons

@@ -1,0 +1,1659 @@
+~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena/main.py:12: DeprecationWarning: tabarena.benchmark is tabarena.legacy.benchmark now; the old name stays importable.
+  from tabarena.benchmark.experiment import TabArenaV0pt1ExperimentBundle
+Generating experiments for models... 
+	`all` := number of configs: 200 
+	1 models: [(<tabarena.utils.config_utils.ConfigGenerator object at 0x719f622243e0>, 0)] 
+	1 preprocessing pipelines: ['default'] 
+	Method kwargs: {'init_kwargs': {'verbosity': 2, 'default_base_path': '/tmp'}, 'shuffle_features': False, 'fit_kwargs': {'num_cpus': None, 'num_gpus': None, 'memory_limit': None}, 'extra_model_hyperparameters': {'ag.verbosity': 4}}
+Validation protocol: TabArena-v0.1 [8x1] enforced on 0 bagged experiment(s); 1 outer experiment(s) run outside the official protocol (recorded as such)
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 750.32it/s]
+~/workspace/kumo-tabular-churn/third_party/structured-data-models/sdm/tensor/string.py:531: RuntimeWarning: Falling back to a CPU-based string sort because cuDF is not installed. Install cuDF to enable faster CUDA-based string sorting without device synchronization. This warning will be suppressed for the remainder of this process.
+  warn_once(
+~/workspace/kumo-tabular-churn/third_party/structured-data-models/sdm/relational/join.py:73: RuntimeWarning: Falling back to a CPU-based join because cuDF is not installed. Install cuDF to enable faster CUDA-based joins without device synchronization. This warning will be suppressed for the remainder of this process.
+  warn_once(
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43820.27 MB
+	Train Data (Original)  Memory Usage: 0.04 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.04 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363612 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363612/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 8.1883 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 152.76it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Shared weights benchmark/_load_kumo_network@cuda:float32[{"size": "medium", "task": "classification"}] loaded by fit in 5.83s.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43536.84 MB
+	Train Data (Original)  Memory Usage: 1.33 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.46 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363613 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363613/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 10.1317 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 894.88it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43534.54 MB
+	Train Data (Original)  Memory Usage: 0.05 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 15 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.04 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363614 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: log_loss
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363614/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.0495 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 855.46it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43623.60 MB
+	Train Data (Original)  Memory Usage: 0.04 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.04 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363615 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363615/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.4245 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 43.40it/s]
+Selected class <--> label mapping:  class 1 = pos, class 0 = neg
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (pos) vs negative (neg) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = pos, class 0 = neg
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (pos) vs negative (neg) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43271.87 MB
+	Train Data (Original)  Memory Usage: 66.10 MB (0.2% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 1 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 65.76 MB (0.2% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363616 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363616/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 32.4041 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 95.41it/s]
+Selected class <--> label mapping:  class 1 = yes, class 0 = no
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (yes) vs negative (no) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = yes, class 0 = no
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (yes) vs negative (no) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43673.97 MB
+	Train Data (Original)  Memory Usage: 1.41 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 3 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 1.21 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363618 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363618/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 4.9924 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 444.03it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43675.57 MB
+	Train Data (Original)  Memory Usage: 0.25 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 3 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.25 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363619 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363619/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.4685 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 453.00it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43559.21 MB
+	Train Data (Original)  Memory Usage: 19.97 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 838 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 19.87 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363620 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363620/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 7.8894 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 1075.19it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43694.55 MB
+	Train Data (Original)  Memory Usage: 0.01 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.01 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363621 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363621/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.2772 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 640.16it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43596.35 MB
+	Train Data (Original)  Memory Usage: 0.27 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 2 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.26 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363623 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363623/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.3975 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 432.98it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43694.27 MB
+	Train Data (Original)  Memory Usage: 0.67 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 5 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.58 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363624 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363624/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 2.5058 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 804.74it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43641.22 MB
+	Train Data (Original)  Memory Usage: 0.05 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.05 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363625 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363625/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.2823 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 929.79it/s]
+Selected class <--> label mapping:  class 1 = good, class 0 = bad
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (good) vs negative (bad) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = good, class 0 = bad
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (good) vs negative (bad) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43485.35 MB
+	Train Data (Original)  Memory Usage: 0.03 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 3 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.03 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363626 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363626/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.5292 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 204.22it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43481.18 MB
+	Train Data (Original)  Memory Usage: 3.13 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 1 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 3.13 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363627 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363627/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 4.0506 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 30.19it/s]
+Selected class <--> label mapping:  class 1 = satisfied, class 0 = dissatisfied
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (satisfied) vs negative (dissatisfied) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = satisfied, class 0 = dissatisfied
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (satisfied) vs negative (dissatisfied) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43539.06 MB
+	Train Data (Original)  Memory Usage: 4.13 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 2 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 4.13 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363628 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363628/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 28.0785 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 962.44it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43633.56 MB
+	Train Data (Original)  Memory Usage: 0.02 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.02 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363629 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363629/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.3677 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 55.65it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43500.30 MB
+	Train Data (Original)  Memory Usage: 2.76 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 8 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 2.38 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363630 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363630/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 13.8285 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 76.83it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43645.52 MB
+	Train Data (Original)  Memory Usage: 2.02 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 2.02 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363631 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363631/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 5.2043 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 419.10it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43641.31 MB
+	Train Data (Original)  Memory Usage: 0.22 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 1 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.22 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363632 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363632/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.4785 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 914.59it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43543.02 MB
+	Train Data (Original)  Memory Usage: 0.02 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 1 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.02 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363671 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363671/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.4038 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 91.90it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43386.57 MB
+	Train Data (Original)  Memory Usage: 1.61 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 1.53 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363672 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363672/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 4.1048 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 27.99it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43562.99 MB
+	Train Data (Original)  Memory Usage: 4.39 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 4.39 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363673 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363673/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 33.3427 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 828.26it/s]
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (1) vs negative (0) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (1) vs negative (0) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43633.08 MB
+	Train Data (Original)  Memory Usage: 0.38 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.38 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363674 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363674/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.5491 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 795.58it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43517.07 MB
+	Train Data (Original)  Memory Usage: 0.02 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 2 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.02 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363675 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363675/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.4454 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 428.60it/s]
+Selected class <--> label mapping:  class 1 = Good, class 0 = Bad
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Good) vs negative (Bad) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Good, class 0 = Bad
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Good) vs negative (Bad) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43390.62 MB
+	Train Data (Original)  Memory Usage: 1.28 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 1.28 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363676 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363676/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.5145 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 354.85it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43525.45 MB
+	Train Data (Original)  Memory Usage: 4.13 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 1617 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 3.47 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363677 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: log_loss
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363677/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 7.8251 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 298.31it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43539.92 MB
+	Train Data (Original)  Memory Usage: 0.85 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.85 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363678 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363678/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.3517 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 247.09it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43546.13 MB
+	Train Data (Original)  Memory Usage: 0.51 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 1 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.42 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363679 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363679/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.9097 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 379.61it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43546.89 MB
+	Train Data (Original)  Memory Usage: 0.32 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 7 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.26 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363681 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363681/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.7553 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 897.56it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43562.05 MB
+	Train Data (Original)  Memory Usage: 0.04 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 3 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.04 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363682 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363682/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.4851 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 74.85it/s]
+Selected class <--> label mapping:  class 1 = 1, class 0 = -1
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (1) vs negative (-1) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = 1, class 0 = -1
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (1) vs negative (-1) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43291.34 MB
+	Train Data (Original)  Memory Usage: 49.84 MB (0.1% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 7 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 45.19 MB (0.1% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363683 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363683/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 25.2847 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 887.12it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43494.31 MB
+	Train Data (Original)  Memory Usage: 0.19 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 6 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+		Fitting DatetimeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.17 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363684 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363684/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.4902 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 1041.29it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43466.36 MB
+	Train Data (Original)  Memory Usage: 0.02 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.02 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363685 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: log_loss
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363685/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.3319 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 328.73it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43314.83 MB
+	Train Data (Original)  Memory Usage: 0.88 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 1 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.88 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363686 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363686/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.4933 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 896.03it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43361.27 MB
+	Train Data (Original)  Memory Usage: 0.27 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 6 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.29 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363711 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: log_loss
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363711/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.7248 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 560.96it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43269.70 MB
+	Train Data (Original)  Memory Usage: 0.46 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 86 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.44 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363689 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363689/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 2.4317 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 360.12it/s]
+Selected class <--> label mapping:  class 1 = True, class 0 = False
+Selected class <--> label mapping:  class 1 = True, class 0 = False
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43291.82 MB
+	Train Data (Original)  Memory Usage: 0.64 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 1 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.64 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363691 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363691/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 2.1555 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 105.29it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43320.96 MB
+	Train Data (Original)  Memory Usage: 2.33 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 2.33 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363693 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363693/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 3.9879 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 614.46it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43423.47 MB
+	Train Data (Original)  Memory Usage: 1.95 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 1.95 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363694 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363694/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.4884 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 845.97it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43438.59 MB
+	Train Data (Original)  Memory Usage: 0.11 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 3 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.11 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363696 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363696/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.4775 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 461.93it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43445.10 MB
+	Train Data (Original)  Memory Usage: 3.77 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 1024 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 3.77 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363697 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363697/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 8.8051 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 991.33it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43399.63 MB
+	Train Data (Original)  Memory Usage: 0.02 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.02 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363698 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363698/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.4940 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 54.17it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43246.29 MB
+	Train Data (Original)  Memory Usage: 4.19 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 3.82 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363699 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: log_loss
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363699/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 11.6068 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 573.70it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43474.40 MB
+	Train Data (Original)  Memory Usage: 0.12 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 3 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.11 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363700 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363700/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.4800 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 716.98it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43473.74 MB
+	Train Data (Original)  Memory Usage: 0.15 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.17 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363702 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: log_loss
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363702/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.6140 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 653.52it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43483.44 MB
+	Train Data (Original)  Memory Usage: 0.28 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 8 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.27 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363704 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: log_loss
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363704/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.3511 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 285.29it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43496.21 MB
+	Train Data (Original)  Memory Usage: 8.68 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 8.68 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363705 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363705/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 4.3981 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 441.69it/s]
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Selected class <--> label mapping:  class 1 = Yes, class 0 = No
+	Note: For your binary classification, AutoGluon arbitrarily selected which label-value represents positive (Yes) vs negative (No) class.
+	To explicitly set the positive_class, either rename classes to 1 and 0, or specify positive_class in Predictor init.
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43515.30 MB
+	Train Data (Original)  Memory Usage: 3.26 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 1 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 3.20 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363706 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363706/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 2.3181 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 871.27it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43511.65 MB
+	Train Data (Original)  Memory Usage: 0.02 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 2 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.02 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363707 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: log_loss
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363707/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 0.3745 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 574.01it/s]
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43303.03 MB
+	Train Data (Original)  Memory Usage: 0.40 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+			Note: Converting 1 features to boolean dtype as they only contain 2 unique values.
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 0.40 MB (0.0% of available memory)
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363708 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: rmse
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363708/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.3974 secs
+Caching 1 OpenML task(s) into OpenML cache: ~/.cache/openml/org/openml/www
+Caching OpenML tasks:   0%|          | 0/1 [00:00<?, ?it/s]Caching OpenML tasks: 100%|██████████| 1/1 [00:00<00:00, 449.60it/s]
+Selected class <--> label mapping:  class 1 = True, class 0 = False
+Selected class <--> label mapping:  class 1 = True, class 0 = False
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    43459.98 MB
+	Train Data (Original)  Memory Usage: 1.17 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Train Data (Processed) Memory Usage: 1.17 MB (0.0% of available memory)
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Starting Dataset 1/1...
+	1/1 ran | 0 success | 0 fail | 0 cache_exists | 0 missing | Fitting 363712 on repeat 0, fold 0 for method SDMKumoTabularMedium_c1_default
+Using eval metric: roc_auc
+num_cpus not provided, using detected number of CPUs: 24
+num_gpus not provided, using detected number of GPUs: 1
+Generating cache (exists=False, ignore_cache=False, cache_file="~/workspace/kumo-tabular-churn/third_party/structured-data-models/benchmark/tabular/tabarena_out/KumoTabular-Medium-eager/outer_model/data/SDMKumoTabularMedium_c1_default/363712/0_0/results.pkl")
+start: Evaluate function
+Writing cache with size 0.002 MB
+Time for Evaluate function: 1.2799 secs
+nanobind: leaked 4 instances!
+nanobind: leaked 64 types!
+ - leaked type "triton._C.libtriton.ir.location"
+ - leaked type "TMEM_LOAD_REDUCE_MODIFIER"
+ - leaked type "triton._C.libtriton.ir.block"
+ - leaked type "triton._C.libtriton.gluon_ir.GluonOpBuilder"
+ - leaked type "triton._C.libtriton.ir.builder"
+ - leaked type "triton._C.libtriton.nvidia.cublas.CublasLt"
+ - leaked type "triton._C.libtriton.ir.integer_attr"
+ - leaked type "ATOMIC_OP"
+ - leaked type "PROPAGATE_NAN"
+ - leaked type "METRIC_TYPE"
+ - ... skipped remainder
+nanobind: leaked 518 functions!
+ - leaked function "from_bases"
+ - leaked function "create_fdiv"
+ - leaked function "id"
+ - leaked function "create_join"
+ - leaked function "create_sdiv"
+ - leaked function "create_ashr"
+ - leaked function "create_module"
+ - leaked function "get_out_dim_names"
+ - leaked function "create_exp"
+ - leaked function "get_nvmma_shared_layout"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.htmlpython3 -m benchmark.tabular.tabarena.main --model kumo-tabular-$m --subset   159.45s user 109.65s system 92% cpu 4:49.98 total
