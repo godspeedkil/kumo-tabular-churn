@@ -84,6 +84,8 @@ If accuracy is similar, I'd pick the cheaper and easier model. Skipping tuning i
 | Kumo-L | ~15–30 s | ~1.5–2.5 min |
 | Causilo 1.5, 4 estimators | ~6–15 s | ~0.5–1.5 min |
 
+Revised 2026-12-17, after measuring default LightGBM at 0.05 s per fit and before the tuning run: I now expect the 100-trial search to take about 15 minutes for all five seeds (range 5–30), not 50–150.
+
 I expect the foundation models to save time against tuned LightGBM, not against its defaults. This excludes engineering time to build and maintain the tuning pipeline, which may favor foundation models for teams without an existing ML workflow. The estimates use published combined fit and predict timings, not measured fit times on my hardware (see Methods).
 
 ### 7. What does a million predictions cost?
