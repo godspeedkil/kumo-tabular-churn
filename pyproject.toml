@@ -2,3 +2,4 @@
 typeCheckingMode = "standard"
 venvPath = "."
 venv = ".venv"
+extraPaths = ["third_party/structured-data-models"]
