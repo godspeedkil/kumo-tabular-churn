@@ -47,7 +47,7 @@ The experimental protocol. See [NOTES.md](NOTES.md) for predictions and discussi
 ## Statistical comparison
 
 - For each model: ROC AUC on each of the five test splits, plus mean and standard deviation.
-- For each model against each LightGBM variant: the AUC difference on each split (same test customers), the mean paired difference, and an approximate 95% confidence interval using the corrected resampled t-test (Nadeau and Bengio, 2003), which accounts for the five splits overlapping rather than being independent. With only five splits, this is an exploratory uncertainty estimate, not a definitive significance test; an interval excluding zero is not treated as conclusive evidence that one model is better.
+- For every pair of models: the AUC difference on each split (same test customers), the mean paired difference, and an approximate 95% confidence interval using the corrected resampled t-test (Nadeau and Bengio, 2003), which accounts for the five splits overlapping rather than being independent. With only five splits, this is an exploratory uncertainty estimate, not a definitive significance test; an interval excluding zero is not treated as conclusive evidence that one model is better.
 - The same paired comparison is reported for log loss.
 - Practical equivalence margin, set before any churn run: ±0.01 AUC, chosen because it matches the full spread of the four published models on Telco (0.831–0.841, arXiv:2608.26151), so a smaller difference is below what separates published methods on this dataset. Two models are called equivalent only if the 95% interval of their paired AUC difference lies entirely within ±0.01; otherwise the result is reported as "no detectable difference" or as a difference, never as equal performance.
 

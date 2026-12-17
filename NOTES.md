@@ -102,8 +102,13 @@ At the paper's estimated 0.3 s per 1,000 rows, Kumo-L would need about five minu
 
 ## What surprised me
 
-The jump from Medium to Large was bigger than I expected: +158 Elo versus +123 from Small to Medium. But Large is also much bigger. Small, Medium and Large have 27.46M, 61.49M and 213.67M parameters, respectively.
+**Scaling.** The jump from Medium to Large was bigger than I expected: +158 Elo versus +123 from Small to Medium. But Large is also much bigger. Small, Medium and Large have 27.46M, 61.49M and 213.67M parameters, respectively. Per doubling of parameters, S→M gained about 106 Elo and M→L about 88. I was wrong about the absolute gains, but the gains relative to model size still diminish. Whether that's also true of compute or latency is a separate question.
 
-Per doubling of parameters, S→M gained about 106 Elo and M→L about 88. My prediction about absolute gains was wrong, but the parameter-normalized gains still diminish. That says nothing about returns in compute or latency.
+**LightGBM.** The problem was LightGBM's defaults, not LightGBM itself. I expected all three variants to land within 0.01 AUC of each other. Instead, default LightGBM trailed the tuned versions by about 0.015, and even logistic regression beat it on all five splits. Just ten tuning trials recovered almost all of the gap.
+
+**Foundation model accuracy.** Kumo and Causilo beat 100-trial LightGBM on every split, but only by 0.004–0.005 AUC. The advantage was consistent, though smaller than the 0.01 difference I decided would matter before running the experiments. Against default LightGBM, the gap was about 0.02. My prediction that default LightGBM would be good enough for a team with no time to tune didn't hold up, at least on accuracy.
+
+**Fitting time.** I badly overestimated how long everything would take. Kumo-L took 1.3 seconds instead of the predicted 15–30 seconds, and the 100-trial search across all five seeds took about six minutes instead of 50–150 minutes. Tuning LightGBM was nowhere near as expensive as I expected.
+
 
 ## Lessons
