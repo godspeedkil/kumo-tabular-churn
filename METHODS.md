@@ -5,7 +5,7 @@ The experimental protocol. See [NOTES.md](NOTES.md) for predictions and discussi
 ## Hardware and serving measurements
 
 - CPU runs use a fixed, recorded thread count. The Core Ultra 9 285K mixes 8 performance and 16 efficiency cores (24 threads), so unpinned runs can vary depending on which cores they land on. Under WSL2, physical core placement is managed by Windows and cannot be pinned; variation is reported across 3 repeats.
-- Same data splits and preprocessing for every model.
+- All models use the same data splits and initial data cleaning, with model-specific preprocessing.
 - Fitting and tuning time is compute only. Weight download and installation are recorded separately; downloads are a one-time cost if cached.
 - Cost per million comes from measured prediction throughput with the context already processed (cached where the model supports it), never from fit + predict timings or parameter-count estimates: (measured prediction seconds per million rows / 3,600) × hourly instance price, using dated on-demand cloud prices for named instance types, with the hardware reported next to each result.
 - Main cost comparison assumes a continuously running service with weights loaded; model loading and idle time are excluded and startup is reported separately.
@@ -34,7 +34,7 @@ The experimental protocol. See [NOTES.md](NOTES.md) for predictions and discussi
 - Kumo-L: 16 estimators, FP16 on GPU (the paper's TabArena setting, sec. 6 Protocol). Weights load before timing; type inference and table conversion are timed.
 - Causilo 1.5: 4 estimators, KV cache on, CUDA (mixed precision per its docs), the default for classification according to the Causilo report (sec. 4.2), except in the column-order test (#2), which uses 8 to match the report's protocol (sec. 3). The same estimator object is warmed up and then refit for timing, so weight loading is excluded as for Kumo. The report also times 1, 2 and 8 estimators; the fitting-time prediction uses the 4-estimator figure.
 - Logistic regression: scikit-learn defaults (L2, lbfgs, max_iter 1000), with median imputation and standard scaling for numeric columns and one-hot encoding for categorical columns, all fitted on the training split.
-- Every model gets one untimed warm-up fit and predict with the same shapes, on a resampled copy of the training split, so the timed fit cannot reuse work done on its own data.
+- Logistic regression, default LightGBM, Kumo-L and Causilo each get one untimed warm-up fit and predict on resampled training rows, with the same input shapes as the timed run.
 - CPU threads fixed at 8 for LightGBM and PyTorch.
 - Checked with scripts/check_causilo_reuse.py on seed 0 training rows: first fit 4.85 s, refit on the same rows 0.34 s, refit on different resampled rows of the same shape 0.37 s; no weight reload on refit, no reuse of context across fits, and predictions identical to a freshly loaded model.
 
@@ -56,12 +56,11 @@ The experimental protocol. See [NOTES.md](NOTES.md) for predictions and discussi
 - Seeds 0–4 each produce one stratified 80/20 train/test split. All models use the same five splits; split indices are saved to `results/` so anyone can reuse them.
 - LightGBM tuning uses stratified 5-fold CV inside the training split only, then refits on the full training split with the best parameters.
 - Every fitted preprocessing step (encodings, scaling) is learned from the training split only. Kumo and Causilo fit their own encodings on the context rows, which are the training split.
-- The test split is used once per seed, for the final scores. No tuning, feature or model decision looks at it.
-- The column-order test (#2) reuses seed 0's split.
+- The test split is held out from fitting and hyperparameter tuning and used for final evaluation. The column-order and serving experiments reuse the seed 0 split.
 
 ## TabArena reproduction
 
-Use the official code and weights on TabArena-Lite. Check whether Lite represents the full benchmark and whether the original v0.1.9.8 comparison pool can be recovered. Elo depends on the models in the pool.
+Use the official code and weights on TabArena-Lite. The original v0.1.9.8 comparison pool could not be reliably reconstructed, so the evaluation uses the models available in the installed TabArena version. Absolute Elo and leaderboard ranks are therefore not directly comparable with the paper's.
 
 ## Column-order experiment
 

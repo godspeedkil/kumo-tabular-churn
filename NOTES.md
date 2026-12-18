@@ -108,7 +108,7 @@ At the paper's estimated 0.3 s per 1,000 rows, Kumo-L would need about five minu
 
 **Foundation model accuracy.** Kumo and Causilo beat 100-trial LightGBM on every split, but only by 0.004–0.005 AUC. The advantage was consistent, though smaller than the 0.01 difference I decided would matter before running the experiments. Against default LightGBM, the gap was about 0.02. My prediction that default LightGBM would be good enough for a team with no time to tune didn't hold up, at least on accuracy.
 
-**Fitting time.** I badly overestimated how long everything would take. Kumo-L took 1.3 seconds instead of the predicted 15–30 seconds, and the 100-trial search across all five seeds took about six minutes instead of 50–150 minutes. Tuning LightGBM was nowhere near as expensive as I expected.
+**Fitting time.** I badly overestimated fitting and tuning time. Kumo-L took 1.3 seconds instead of the predicted 15–30 seconds. The 100-trial LightGBM search across all five seeds took about six minutes, compared with my original estimate of 50–150 minutes and revised estimate of 15 minutes. Tuning LightGBM was nowhere near as expensive as I initially expected.
 
 **Kumo's flips were borderline, and Causilo didn't budge.** Kumo-L flipped 9 of 1,409 predictions (0.64%), slightly above my predicted 1–7. All nine were within 0.003 of the classification threshold, so the practical effect was small.
 
@@ -122,7 +122,7 @@ Three runs in the original order gave identical probabilities for both models, s
 
 **LightGBM settled the real-time question.** It took 1.3 ms per customer, compared with 59 ms for Causilo and 539 ms for Kumo-L, both on GPU. Given how close their AUC scores were, it's hard to justify that extra latency for real-time churn scoring.
 
-**Causilo needed more GPU memory than Kumo-L.** It held 3.4 GB when idle versus Kumo-L's 1.6 GB, and peaked at 10 GB on the 10,000-row batch versus 3.1 GB. I wasn't expecting that given Causilo uses four estimators and Kumo uses sixteen.
+**Causilo needed more GPU memory than Kumo-L.** After fitting, PyTorch had allocated 3.34 GiB for Causilo versus 1.60 GiB for Kumo-L. During batch inference, memory peaked at 9.81 GiB and 3.01 GiB, respectively. I wasn't expecting that given Causilo uses four estimators and Kumo uses sixteen.
 
 
 ## Lessons
