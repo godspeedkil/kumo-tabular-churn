@@ -1,0 +1,37 @@
+{
+  "model": "lgbm-default",
+  "device": "cpu",
+  "run": 1,
+  "cpu_threads": 8,
+  "calls": 1000,
+  "startup_s": 0.06274999500601552,
+  "single_median_ms": 1.2288260004424956,
+  "single_p95_ms": 1.3186196989408925,
+  "single_max_ms": 4.686544001742732,
+  "batch_seconds": {
+    "1409": [
+      0.0021431389977806248,
+      0.002030372997978702,
+      0.0019505289965309203,
+      0.0018221540012746118,
+      0.0018462139996699989
+    ],
+    "10000": [
+      0.0054543469959753565,
+      0.004903697998088319,
+      0.005104191004647873,
+      0.004802000003110152,
+      0.004964286003087182
+    ]
+  },
+  "auc": 0.8360691312097961,
+  "max_single_vs_batch_difference": 0.0,
+  "gpu_used_before_mb": 1078,
+  "gpu_used_after_mb": 1078,
+  "gpu_allocated_after_fit_mb": 0.0,
+  "gpu_peak_startup_mb": 0.0,
+  "gpu_peak_single_mb": 0.0,
+  "gpu_peak_batch_mb": 0.0,
+  "ram_peak_after_fit_mb": 678.69140625,
+  "ram_peak_mb": 680.20703125
+}

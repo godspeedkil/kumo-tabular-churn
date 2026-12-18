@@ -1,0 +1,27 @@
+{
+  "model": "causilo",
+  "device": "cpu",
+  "run": 1,
+  "cpu_threads": 8,
+  "calls": 1000,
+  "startup_s": 53.503194904005795,
+  "single_median_ms": 89.55432750008185,
+  "single_p95_ms": 100.57648259862617,
+  "single_max_ms": 114.48544399900129,
+  "batch_seconds": {
+    "1409": [
+      10.843042678003258,
+      10.8505309079992
+    ]
+  },
+  "auc": 0.8599033816425121,
+  "max_single_vs_batch_difference": 9.5367431640625e-07,
+  "gpu_used_before_mb": 1092,
+  "gpu_used_after_mb": 1092,
+  "gpu_allocated_after_fit_mb": 0.0,
+  "gpu_peak_startup_mb": 0.0,
+  "gpu_peak_single_mb": 0.0,
+  "gpu_peak_batch_mb": 0.0,
+  "ram_peak_after_fit_mb": 9681.74609375,
+  "ram_peak_mb": 10046.26171875
+}

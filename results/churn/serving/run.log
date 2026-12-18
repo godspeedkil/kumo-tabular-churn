@@ -1,0 +1,397 @@
+=== 2026-12-18 03:51:54 logistic-regression cpu run 0
+Loading and fitting logistic-regression on cpu
+Startup: 0.09s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "logistic-regression", "device": "cpu", "run": 0, "cpu_threads": 8, "calls": 1000, "startup_s": 0.09064612899965141, "single_median_ms": 2.4415764964942355, "single_p95_ms": 2.671056701001362, "single_max_ms": 6.909089999680873, "batch_seconds": {"1409": [0.00382345900288783, 0.0038563609996344894, 0.003632705003838055, 0.0035576760055846535, 0.003581498000130523], "10000": [0.011940976000914816, 0.0132003420003457, 0.013689856001292355, 0.013196138002967928, 0.013523092995455954]}, "auc": 0.8515384019220338, "max_single_vs_batch_difference": 2.220446049250313e-16, "gpu_used_before_mb": 1118, "gpu_used_after_mb": 1118, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 681.34765625, "ram_peak_mb": 689.4921875}
+=== 2026-12-18 03:52:03 lgbm-default cpu run 0
+Loading and fitting lgbm-default on cpu
+Startup: 0.07s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "lgbm-default", "device": "cpu", "run": 0, "cpu_threads": 8, "calls": 1000, "startup_s": 0.06926199900044594, "single_median_ms": 1.2622214999282733, "single_p95_ms": 1.447717702103546, "single_max_ms": 2.1114349947310984, "batch_seconds": {"1409": [0.0025156910051009618, 0.002102097001625225, 0.0024129500015988015, 0.001979820000997279, 0.0019478419999359176], "10000": [0.005228752001130488, 0.005151909004780464, 0.0055121080004028045, 0.005538402998354286, 0.005052100998000242]}, "auc": 0.8360691312097961, "max_single_vs_batch_difference": 0.0, "gpu_used_before_mb": 1058, "gpu_used_after_mb": 1078, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 678.97265625, "ram_peak_mb": 680.125}
+=== 2026-12-18 03:52:06 lgbm-10 cpu run 0
+Loading and fitting lgbm-10 on cpu
+Startup: 0.07s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "lgbm-10", "device": "cpu", "run": 0, "cpu_threads": 8, "calls": 1000, "startup_s": 0.06805393700051354, "single_median_ms": 1.2670324977079872, "single_p95_ms": 1.3336323503608583, "single_max_ms": 1.531834997877013, "batch_seconds": {"1409": [0.0030549720031558536, 0.002958682998723816, 0.0024746300041442737, 0.002321656000276562, 0.002317992999451235], "10000": [0.006031270000676159, 0.007032544999674428, 0.006763180004782043, 0.0060683859992423095, 0.005832359995110892]}, "auc": 0.8498165801234855, "max_single_vs_batch_difference": 0.0, "gpu_used_before_mb": 1078, "gpu_used_after_mb": 1078, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 679.02734375, "ram_peak_mb": 679.98046875}
+=== 2026-12-18 03:52:09 lgbm-100 cpu run 0
+Loading and fitting lgbm-100 on cpu
+Startup: 0.15s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "lgbm-100", "device": "cpu", "run": 0, "cpu_threads": 8, "calls": 1000, "startup_s": 0.1479243240028154, "single_median_ms": 1.2997324993193615, "single_p95_ms": 1.3959716012323042, "single_max_ms": 5.785650995676406, "batch_seconds": {"1409": [0.004903040993667673, 0.0044773479967261665, 0.004485527002543677, 0.004530354999587871, 0.004539791996649001], "10000": [0.023440926997864153, 0.022950505001062993, 0.023277099993720185, 0.02339650499925483, 0.024564912004279904]}, "auc": 0.8531013459402206, "max_single_vs_batch_difference": 0.0, "gpu_used_before_mb": 1078, "gpu_used_after_mb": 1078, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 680.92578125, "ram_peak_mb": 681.88671875}
+=== 2026-12-18 03:52:12 kumo-l cuda run 0
+Loading and fitting kumo-l on cuda
+~/workspace/kumo-tabular-churn/third_party/structured-data-models/sdm/tensor/string.py:531: RuntimeWarning: Falling back to a CPU-based string sort because cuDF is not installed. Install cuDF to enable faster CUDA-based string sorting without device synchronization. This warning will be suppressed for the remainder of this process.
+  warn_once(
+Startup: 6.03s
+~/workspace/kumo-tabular-churn/third_party/structured-data-models/sdm/relational/join.py:73: RuntimeWarning: Falling back to a CPU-based join because cuDF is not installed. Install cuDF to enable faster CUDA-based joins without device synchronization. This warning will be suppressed for the remainder of this process.
+  warn_once(
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "kumo-l", "device": "cuda", "run": 0, "cpu_threads": 8, "calls": 1000, "startup_s": 6.02809287400305, "single_median_ms": 551.4371984972968, "single_p95_ms": 860.5025413002295, "single_max_ms": 923.1216940024751, "batch_seconds": {"1409": [0.5711325640004361, 0.4872427330046776, 0.7426840100015397, 0.48004619000130333, 0.48952947100042365], "10000": [1.355882212999859, 1.362495911998849, 1.3581234150042292, 1.356106966995867, 1.372326800999872]}, "auc": 0.8594629156010231, "max_single_vs_batch_difference": 0.0002822279930114746, "gpu_used_before_mb": 1078, "gpu_used_after_mb": 6461, "gpu_allocated_after_fit_mb": 1639.58251953125, "gpu_peak_startup_mb": 2649.15771484375, "gpu_peak_single_mb": 1933.62841796875, "gpu_peak_batch_mb": 3084.24755859375, "ram_peak_after_fit_mb": 4500.62890625, "ram_peak_mb": 4728.8671875}
+=== 2026-12-18 04:04:25 causilo cuda run 0
+Loading and fitting causilo on cuda
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 779.68it/s]
+Startup: 3.20s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "causilo", "device": "cuda", "run": 0, "cpu_threads": 8, "calls": 1000, "startup_s": 3.20285991000128, "single_median_ms": 59.29459950129967, "single_p95_ms": 73.00120889813115, "single_max_ms": 80.01227799832122, "batch_seconds": {"1409": [0.09632269899884705, 0.08278245000110473, 0.08258597600070061, 0.08259207700029947, 0.08289654099644395], "10000": [0.5339549629934481, 0.5329968710066169, 0.5313784159952775, 0.5335379840034875, 0.5586615480060573]}, "auc": 0.8598723811000026, "max_single_vs_batch_difference": 0.0007123947143554688, "gpu_used_before_mb": 1078, "gpu_used_after_mb": 16459, "gpu_allocated_after_fit_mb": 3418.72998046875, "gpu_peak_startup_mb": 5056.978515625, "gpu_peak_single_mb": 3451.23291015625, "gpu_peak_batch_mb": 10042.92431640625, "ram_peak_after_fit_mb": 2113.88671875, "ram_peak_mb": 2191.046875}
+=== 2026-12-18 04:05:41 logistic-regression cpu run 1
+Loading and fitting logistic-regression on cpu
+Startup: 0.06s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "logistic-regression", "device": "cpu", "run": 1, "cpu_threads": 8, "calls": 1000, "startup_s": 0.05619483900227351, "single_median_ms": 2.415319500869373, "single_p95_ms": 2.6258785015670583, "single_max_ms": 7.408206998661626, "batch_seconds": {"1409": [0.0036524899987853132, 0.0036181600007694215, 0.003633280997746624, 0.0035130670003127307, 0.0035592849962995388], "10000": [0.012131126997701358, 0.013052141999651212, 0.012801801996829454, 0.013254076999146491, 0.012977788006537594]}, "auc": 0.8515384019220338, "max_single_vs_batch_difference": 2.220446049250313e-16, "gpu_used_before_mb": 1078, "gpu_used_after_mb": 1078, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 683.828125, "ram_peak_mb": 691.96484375}
+=== 2026-12-18 04:05:46 lgbm-default cpu run 1
+Loading and fitting lgbm-default on cpu
+Startup: 0.06s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "lgbm-default", "device": "cpu", "run": 1, "cpu_threads": 8, "calls": 1000, "startup_s": 0.06274999500601552, "single_median_ms": 1.2288260004424956, "single_p95_ms": 1.3186196989408925, "single_max_ms": 4.686544001742732, "batch_seconds": {"1409": [0.0021431389977806248, 0.002030372997978702, 0.0019505289965309203, 0.0018221540012746118, 0.0018462139996699989], "10000": [0.0054543469959753565, 0.004903697998088319, 0.005104191004647873, 0.004802000003110152, 0.004964286003087182]}, "auc": 0.8360691312097961, "max_single_vs_batch_difference": 0.0, "gpu_used_before_mb": 1078, "gpu_used_after_mb": 1078, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 678.69140625, "ram_peak_mb": 680.20703125}
+=== 2026-12-18 04:05:49 lgbm-10 cpu run 1
+Loading and fitting lgbm-10 on cpu
+Startup: 0.07s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "lgbm-10", "device": "cpu", "run": 1, "cpu_threads": 8, "calls": 1000, "startup_s": 0.06974384099885356, "single_median_ms": 1.2771615038218442, "single_p95_ms": 1.3579713482613442, "single_max_ms": 6.025769005645998, "batch_seconds": {"1409": [0.002183381002396345, 0.002008999996178318, 0.00196262399549596, 0.0022102450020611286, 0.001975881001271773], "10000": [0.00603476299875183, 0.005770250005298294, 0.0056651609993423335, 0.005642838004860096, 0.005737785999372136]}, "auc": 0.8498165801234855, "max_single_vs_batch_difference": 0.0, "gpu_used_before_mb": 1078, "gpu_used_after_mb": 1078, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 678.8125, "ram_peak_mb": 680.51953125}
+=== 2026-12-18 04:05:52 lgbm-100 cpu run 1
+Loading and fitting lgbm-100 on cpu
+Startup: 0.15s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "lgbm-100", "device": "cpu", "run": 1, "cpu_threads": 8, "calls": 1000, "startup_s": 0.1450122679962078, "single_median_ms": 1.295180496526882, "single_p95_ms": 1.4056311527383514, "single_max_ms": 6.019366002874449, "batch_seconds": {"1409": [0.004537753004115075, 0.004421527999511454, 0.004558815999189392, 0.004396810996695422, 0.004454858993995003], "10000": [0.02302992600016296, 0.02345088299625786, 0.023343870998360217, 0.02346981200389564, 0.023224029995617457]}, "auc": 0.8531013459402206, "max_single_vs_batch_difference": 0.0, "gpu_used_before_mb": 1078, "gpu_used_after_mb": 1078, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 681.4296875, "ram_peak_mb": 682.421875}
+=== 2026-12-18 04:05:55 kumo-l cuda run 1
+Loading and fitting kumo-l on cuda
+~/workspace/kumo-tabular-churn/third_party/structured-data-models/sdm/tensor/string.py:531: RuntimeWarning: Falling back to a CPU-based string sort because cuDF is not installed. Install cuDF to enable faster CUDA-based string sorting without device synchronization. This warning will be suppressed for the remainder of this process.
+  warn_once(
+Startup: 5.08s
+~/workspace/kumo-tabular-churn/third_party/structured-data-models/sdm/relational/join.py:73: RuntimeWarning: Falling back to a CPU-based join because cuDF is not installed. Install cuDF to enable faster CUDA-based joins without device synchronization. This warning will be suppressed for the remainder of this process.
+  warn_once(
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "kumo-l", "device": "cuda", "run": 1, "cpu_threads": 8, "calls": 1000, "startup_s": 5.076082406005298, "single_median_ms": 539.2712815009872, "single_p95_ms": 858.5936357532773, "single_max_ms": 1036.21952800313, "batch_seconds": {"1409": [0.4870118749968242, 0.4740595539988135, 0.6970779209950706, 0.6585786750001716, 0.7596752270037541], "10000": [1.3377855959988665, 1.34309575700172, 1.3406956110047759, 1.5992072310036747, 1.3774282280064654]}, "auc": 0.8594629156010231, "max_single_vs_batch_difference": 0.0002822279930114746, "gpu_used_before_mb": 1078, "gpu_used_after_mb": 6467, "gpu_allocated_after_fit_mb": 1639.77783203125, "gpu_peak_startup_mb": 2648.73046875, "gpu_peak_single_mb": 1933.82373046875, "gpu_peak_batch_mb": 3084.44287109375, "ram_peak_after_fit_mb": 4503.42578125, "ram_peak_mb": 4726.953125}
+=== 2026-12-18 04:18:06 causilo cuda run 1
+Loading and fitting causilo on cuda
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1105.36it/s]
+Startup: 2.93s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "causilo", "device": "cuda", "run": 1, "cpu_threads": 8, "calls": 1000, "startup_s": 2.933404736002558, "single_median_ms": 62.4282349999703, "single_p95_ms": 73.06160564621678, "single_max_ms": 87.02027599792928, "batch_seconds": {"1409": [0.08648920500127133, 0.08541877799871145, 0.08461638399603544, 0.08528029499575496, 0.08598648299812339], "10000": [0.5488873990034335, 0.5490584049985046, 0.5487205350000295, 0.548211141001957, 0.5489703420025762]}, "auc": 0.8598723811000026, "max_single_vs_batch_difference": 0.0007123947143554688, "gpu_used_before_mb": 1092, "gpu_used_after_mb": 16473, "gpu_allocated_after_fit_mb": 3418.72998046875, "gpu_peak_startup_mb": 5056.978515625, "gpu_peak_single_mb": 3451.23291015625, "gpu_peak_batch_mb": 10042.92431640625, "ram_peak_after_fit_mb": 2114.03515625, "ram_peak_mb": 2185.3984375}
+=== 2026-12-18 04:19:26 logistic-regression cpu run 2
+Loading and fitting logistic-regression on cpu
+Startup: 0.06s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "logistic-regression", "device": "cpu", "run": 2, "cpu_threads": 8, "calls": 1000, "startup_s": 0.05547883800318232, "single_median_ms": 2.467124999384396, "single_p95_ms": 2.6690454986237455, "single_max_ms": 7.106491000740789, "batch_seconds": {"1409": [0.0035635969979921356, 0.0034858790022553876, 0.00398671900620684, 0.0036134350011707284, 0.0034829770011128858], "10000": [0.011881031998200342, 0.01297588200395694, 0.012729131005471572, 0.012654441998165566, 0.012817464004911017]}, "auc": 0.8515384019220338, "max_single_vs_batch_difference": 2.220446049250313e-16, "gpu_used_before_mb": 1092, "gpu_used_after_mb": 1092, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 683.87890625, "ram_peak_mb": 692.203125}
+=== 2026-12-18 04:19:30 lgbm-default cpu run 2
+Loading and fitting lgbm-default on cpu
+Startup: 0.07s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "lgbm-default", "device": "cpu", "run": 2, "cpu_threads": 8, "calls": 1000, "startup_s": 0.066369175001455, "single_median_ms": 1.243287497345591, "single_p95_ms": 1.368609750716132, "single_max_ms": 5.314574998919852, "batch_seconds": {"1409": [0.0022324559977278113, 0.00215704499714775, 0.001921661001688335, 0.0021957259959890507, 0.001975517996470444], "10000": [0.005329452993464656, 0.00628152399440296, 0.005374075997679029, 0.005208980001043528, 0.005126459000166506]}, "auc": 0.8360691312097961, "max_single_vs_batch_difference": 0.0, "gpu_used_before_mb": 1092, "gpu_used_after_mb": 1092, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 679.21875, "ram_peak_mb": 680.5546875}
+=== 2026-12-18 04:19:33 lgbm-10 cpu run 2
+Loading and fitting lgbm-10 on cpu
+Startup: 0.07s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "lgbm-10", "device": "cpu", "run": 2, "cpu_threads": 8, "calls": 1000, "startup_s": 0.06894838600419462, "single_median_ms": 1.2638349980989005, "single_p95_ms": 1.37294925043534, "single_max_ms": 8.162097001331858, "batch_seconds": {"1409": [0.002155136004148517, 0.0020352319988887757, 0.002206997996836435, 0.002220367001427803, 0.002061152998066973], "10000": [0.005988725999486633, 0.005933469001320191, 0.005964060997939669, 0.005941042996710166, 0.005934175998845603]}, "auc": 0.8498165801234855, "max_single_vs_batch_difference": 0.0, "gpu_used_before_mb": 1092, "gpu_used_after_mb": 1092, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 679.42578125, "ram_peak_mb": 680.7578125}
+=== 2026-12-18 04:19:36 lgbm-100 cpu run 2
+Loading and fitting lgbm-100 on cpu
+Startup: 0.13s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "lgbm-100", "device": "cpu", "run": 2, "cpu_threads": 8, "calls": 1000, "startup_s": 0.1297173969942378, "single_median_ms": 1.2914085018564947, "single_p95_ms": 1.3933581965829944, "single_max_ms": 5.62439799978165, "batch_seconds": {"1409": [0.004554810002446175, 0.00458363100187853, 0.004553585997200571, 0.00453541699971538, 0.004655397999158595], "10000": [0.023292026999115478, 0.023827661003451794, 0.02327912499458762, 0.022948507001274265, 0.02357169699826045]}, "auc": 0.8531013459402206, "max_single_vs_batch_difference": 0.0, "gpu_used_before_mb": 1092, "gpu_used_after_mb": 1092, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 681.0, "ram_peak_mb": 682.3203125}
+=== 2026-12-18 04:19:39 kumo-l cuda run 2
+Loading and fitting kumo-l on cuda
+~/workspace/kumo-tabular-churn/third_party/structured-data-models/sdm/tensor/string.py:531: RuntimeWarning: Falling back to a CPU-based string sort because cuDF is not installed. Install cuDF to enable faster CUDA-based string sorting without device synchronization. This warning will be suppressed for the remainder of this process.
+  warn_once(
+Startup: 4.79s
+~/workspace/kumo-tabular-churn/third_party/structured-data-models/sdm/relational/join.py:73: RuntimeWarning: Falling back to a CPU-based join because cuDF is not installed. Install cuDF to enable faster CUDA-based joins without device synchronization. This warning will be suppressed for the remainder of this process.
+  warn_once(
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "kumo-l", "device": "cuda", "run": 2, "cpu_threads": 8, "calls": 1000, "startup_s": 4.793283689003147, "single_median_ms": 537.1272240008693, "single_p95_ms": 852.7309019493259, "single_max_ms": 1046.0409029983566, "batch_seconds": {"1409": [0.4682556640036637, 0.4598019090044545, 0.52919231299893, 0.4570196569984546, 0.5236280449971673], "10000": [1.2974467059975723, 1.2984194919990841, 1.3059703389953938, 1.305607977003092, 1.341078061996086]}, "auc": 0.8594629156010231, "max_single_vs_batch_difference": 0.0002822279930114746, "gpu_used_before_mb": 1092, "gpu_used_after_mb": 6467, "gpu_allocated_after_fit_mb": 1639.77783203125, "gpu_peak_startup_mb": 2648.73046875, "gpu_peak_single_mb": 1933.82373046875, "gpu_peak_batch_mb": 3084.44287109375, "ram_peak_after_fit_mb": 4503.5, "ram_peak_mb": 4723.51171875}
+=== 2026-12-18 04:31:41 causilo cuda run 2
+Loading and fitting causilo on cuda
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1242.02it/s]
+Startup: 2.97s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+Batch size: 10000
+{"model": "causilo", "device": "cuda", "run": 2, "cpu_threads": 8, "calls": 1000, "startup_s": 2.9734089430057793, "single_median_ms": 55.17981050070375, "single_p95_ms": 73.62420779609238, "single_max_ms": 209.33048099686857, "batch_seconds": {"1409": [0.08843853500002297, 0.08797663299628766, 0.08827882199693704, 0.087108982996142, 0.087767722994613], "10000": [0.5666974199994002, 0.566689311999653, 0.5667716019961517, 0.5687339959986275, 0.5658775920019252]}, "auc": 0.8598723811000026, "max_single_vs_batch_difference": 0.0007123947143554688, "gpu_used_before_mb": 1092, "gpu_used_after_mb": 16461, "gpu_allocated_after_fit_mb": 3418.72998046875, "gpu_peak_startup_mb": 5056.978515625, "gpu_peak_single_mb": 3451.23291015625, "gpu_peak_batch_mb": 10042.92431640625, "ram_peak_after_fit_mb": 2113.59765625, "ram_peak_mb": 2185.12890625}
+=== 2026-12-18 04:32:56 causilo cpu run 0
+Loading and fitting causilo on cpu
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1332.58it/s]
+Startup: 54.04s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+{"model": "causilo", "device": "cpu", "run": 0, "cpu_threads": 8, "calls": 1000, "startup_s": 54.04258567299985, "single_median_ms": 90.46227450380684, "single_p95_ms": 100.71295324923994, "single_max_ms": 127.48587199894246, "batch_seconds": {"1409": [11.111620948002383, 11.063767225001357]}, "auc": 0.8599033816425121, "max_single_vs_batch_difference": 9.5367431640625e-07, "gpu_used_before_mb": 1079, "gpu_used_after_mb": 1079, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 9680.12890625, "ram_peak_mb": 10045.25390625}
+=== 2026-12-18 04:36:15 kumo-l cpu run 0
+Loading and fitting kumo-l on cpu
+Startup: 169.96s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+{"model": "kumo-l", "device": "cpu", "run": 0, "cpu_threads": 8, "calls": 1000, "startup_s": 169.96158094699786, "single_median_ms": 397.59127049910603, "single_p95_ms": 408.6417229991639, "single_max_ms": 480.5248569973628, "batch_seconds": {"1409": [29.79197482699965, 30.261714377003955]}, "auc": 0.8599059650210545, "max_single_vs_batch_difference": 7.152557373046875e-07, "gpu_used_before_mb": 1079, "gpu_used_after_mb": 1092, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 7771.67578125, "ram_peak_mb": 7771.67578125}
+=== 2026-12-18 04:48:37 causilo cpu run 1
+Loading and fitting causilo on cpu
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 996.04it/s]
+Startup: 53.50s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+{"model": "causilo", "device": "cpu", "run": 1, "cpu_threads": 8, "calls": 1000, "startup_s": 53.503194904005795, "single_median_ms": 89.55432750008185, "single_p95_ms": 100.57648259862617, "single_max_ms": 114.48544399900129, "batch_seconds": {"1409": [10.843042678003258, 10.8505309079992]}, "auc": 0.8599033816425121, "max_single_vs_batch_difference": 9.5367431640625e-07, "gpu_used_before_mb": 1092, "gpu_used_after_mb": 1092, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 9681.74609375, "ram_peak_mb": 10046.26171875}
+=== 2026-12-18 04:51:55 kumo-l cpu run 1
+Loading and fitting kumo-l on cpu
+Startup: 171.11s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+{"model": "kumo-l", "device": "cpu", "run": 1, "cpu_threads": 8, "calls": 1000, "startup_s": 171.11079263500142, "single_median_ms": 398.62415850075195, "single_p95_ms": 409.7165192008106, "single_max_ms": 466.9892370002344, "batch_seconds": {"1409": [30.75598390200321, 31.088667665004323]}, "auc": 0.8599059650210545, "max_single_vs_batch_difference": 7.152557373046875e-07, "gpu_used_before_mb": 1092, "gpu_used_after_mb": 1092, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 7592.046875, "ram_peak_mb": 7592.046875}
+=== 2026-12-18 05:04:22 causilo cpu run 2
+Loading and fitting causilo on cpu
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1166.06it/s]
+Startup: 51.67s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+{"model": "causilo", "device": "cpu", "run": 2, "cpu_threads": 8, "calls": 1000, "startup_s": 51.671099681996566, "single_median_ms": 89.28200849913992, "single_p95_ms": 98.91609810256341, "single_max_ms": 107.0463549986016, "batch_seconds": {"1409": [11.05010414699791, 10.938277629000368]}, "auc": 0.8599033816425121, "max_single_vs_batch_difference": 9.5367431640625e-07, "gpu_used_before_mb": 1092, "gpu_used_after_mb": 1092, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 9681.6640625, "ram_peak_mb": 10046.54296875}
+=== 2026-12-18 05:07:42 kumo-l cpu run 2
+Loading and fitting kumo-l on cpu
+Startup: 170.45s
+Single-row calls: 100/1000
+Single-row calls: 200/1000
+Single-row calls: 300/1000
+Single-row calls: 400/1000
+Single-row calls: 500/1000
+Single-row calls: 600/1000
+Single-row calls: 700/1000
+Single-row calls: 800/1000
+Single-row calls: 900/1000
+Single-row calls: 1000/1000
+Batch size: 1409
+{"model": "kumo-l", "device": "cpu", "run": 2, "cpu_threads": 8, "calls": 1000, "startup_s": 170.44631626199407, "single_median_ms": 395.0232710012642, "single_p95_ms": 425.50343224829703, "single_max_ms": 468.00930199970026, "batch_seconds": {"1409": [29.36108328899718, 29.459078717998636]}, "auc": 0.8599059650210545, "max_single_vs_batch_difference": 7.152557373046875e-07, "gpu_used_before_mb": 1092, "gpu_used_after_mb": 1092, "gpu_allocated_after_fit_mb": 0.0, "gpu_peak_startup_mb": 0.0, "gpu_peak_single_mb": 0.0, "gpu_peak_batch_mb": 0.0, "ram_peak_after_fit_mb": 7698.28515625, "ram_peak_mb": 7698.28515625}
+=== 2026-12-18 05:20:04 done

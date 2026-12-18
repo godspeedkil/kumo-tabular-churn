@@ -1,0 +1,27 @@
+{
+  "model": "kumo-l",
+  "device": "cpu",
+  "run": 2,
+  "cpu_threads": 8,
+  "calls": 1000,
+  "startup_s": 170.44631626199407,
+  "single_median_ms": 395.0232710012642,
+  "single_p95_ms": 425.50343224829703,
+  "single_max_ms": 468.00930199970026,
+  "batch_seconds": {
+    "1409": [
+      29.36108328899718,
+      29.459078717998636
+    ]
+  },
+  "auc": 0.8599059650210545,
+  "max_single_vs_batch_difference": 7.152557373046875e-07,
+  "gpu_used_before_mb": 1092,
+  "gpu_used_after_mb": 1092,
+  "gpu_allocated_after_fit_mb": 0.0,
+  "gpu_peak_startup_mb": 0.0,
+  "gpu_peak_single_mb": 0.0,
+  "gpu_peak_batch_mb": 0.0,
+  "ram_peak_after_fit_mb": 7698.28515625,
+  "ram_peak_mb": 7698.28515625
+}
