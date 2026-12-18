@@ -67,9 +67,18 @@ Use the official code and weights on TabArena-Lite. Check whether Lite represent
 
 Primary metric: share of test customers whose predicted class changes in at least one of the 8 shuffles, relative to the original order (the definition used by the Causilo report, sec. 3). Three runs in the original order measure run-to-run variation; a customer's flip counts as a column-order effect only if it exceeds the variation seen across those three runs. Also reported: the relative error range of 1 − AUC across orders (a single value, since there is one split), and the mean and maximum absolute change in churn probability per customer across the shuffles.
 
-## Single-row latency protocol
+## Serving protocol
 
-Scope: Kumo-L and Causilo 1.5 on GPU and CPU; LightGBM on CPU only, since LightGBM's GPU support speeds up training on large data, not single-row prediction. Default and 10-trial LightGBM are measured too, since their tree counts differ from the 100-trial model.
+Scope: Kumo-L and Causilo 1.5 on GPU and CPU. Logistic regression and LightGBM (default, 10-trial, and 100-trial) on CPU only, since LightGBM's GPU support speeds up training on large data, not single-row prediction. The three LightGBM variants are measured separately because their tree counts differ.
+
+- All serving runs use the seed 0 split. Each model is fitted once on the training split, and stays in memory for every call. The tuned LightGBM models are refit from the best parameters saved in `tuning_trials.csv`.
+- One call is one customer: a one-row DataFrame goes in, and one churn probability comes out. The timer covers everything in between, including table conversion and the copy from GPU to CPU.
+- Single-row latency: 50 untimed warm-up calls, then 1,000 timed calls, each on a different test customer. Reported as median and 95th percentile.
+- Each configuration runs in 3 separate processes. I report the median across the 3 runs, and the range.
+- Batch throughput, used for the cost estimate: the test split (1,409 rows) and 10,000 test customers sampled with replacement. Each gets one untimed warm-up call and 5 timed calls. On CPU, Kumo-L and Causilo are measured on the 1,409-row batch only, with 2 timed calls, to keep the run to one night.
+- CPU runs use 8 threads, and the GPU is hidden from the process. Kumo-L and Causilo run in FP32 on CPU.
+- Startup time (loading the weights and processing the training split) is recorded separately, and is not part of latency.
+- Every run recomputes the test AUC and compares its single-row predictions with its batch predictions, to confirm the served model is the one from the accuracy runs.
 
 ## Limitations
 
