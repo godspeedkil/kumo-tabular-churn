@@ -9,8 +9,8 @@ The experimental protocol. See [NOTES.md](NOTES.md) for predictions and discussi
 - Fitting and tuning time is compute only. Weight download and installation are recorded separately; downloads are a one-time cost if cached.
 - Cost per million comes from measured prediction throughput with the context already processed (cached where the model supports it), never from fit + predict timings or parameter-count estimates: (measured prediction seconds per million rows / 3,600) × hourly instance price, using dated on-demand cloud prices for named instance types, with the hardware reported next to each result.
 - Main cost comparison assumes a continuously running service with weights loaded; model loading and idle time are excluded and startup is reported separately.
-- Note minimum billing durations or instance charges that make real cloud costs higher than compute-only estimates.
-- Peak GPU memory (PyTorch's maximum allocated) and peak process RAM are recorded for each model in the serving runs, with ~1.9 GB of display memory on the GPU reported as the baseline.
+- Prices: AWS on-demand Linux instances in US East (N. Virginia), checked 2026-12-18. GPU runs use g6e.xlarge pricing ($1.861/h; one L40S with 48 GB, 4 vCPUs, 32 GiB RAM). CPU runs use c7i.4xlarge pricing ($0.714/h; 16 vCPUs, 32 GiB RAM), chosen because its 8 physical cores match the 8 threads used in the benchmark. I use the throughput from the largest batch measured for each configuration. I report two cost estimates: one for an already-running service, counting only prediction time, and one for a standalone job, including measured startup time and AWS's 60-second billing minimum. Neither accounts for instance boot, weight downloads, idle time, or redundancy.
+- Peak GPU memory (PyTorch's maximum allocated, which counts only the benchmark process) and peak process RAM are recorded for each configuration in the serving runs. GPU memory already in use by other programs is read from nvidia-smi before and after each run, and was about 1.1 GB during the serving runs.
 
 ## Data
 
