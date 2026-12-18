@@ -116,5 +116,13 @@ Causilo didn't move at all, not even by floating-point noise on GPU. It sorts co
 
 Three runs in the original order gave identical probabilities for both models, so I didn't observe any run-to-run noise.
 
+**Kumo-L on a 5090 was slower for one customer than Kumo-L on CPU.** A single customer took 539 ms on GPU and 398 ms on CPU. I predicted about 50 ms on GPU. Scoring one customer took about as long as scoring 1,409 at once (0.49 s), so almost all of a single call is fixed overhead.
+
+**The GPU advantage showed up in batches.** On a 10,000-row batch, Kumo-L scored 7,445 customers per second on GPU. On CPU it managed 47 per second, measured on the smaller 1,409-row batch.
+
+**LightGBM settled the real-time question.** It took 1.3 ms per customer, compared with 59 ms for Causilo and 539 ms for Kumo-L, both on GPU. Given how close their AUC scores were, it's hard to justify that extra latency for real-time churn scoring.
+
+**Causilo needed more GPU memory than Kumo-L.** It held 3.4 GB when idle versus Kumo-L's 1.6 GB, and peaked at 10 GB on the 10,000-row batch versus 3.1 GB. I wasn't expecting that given Causilo uses four estimators and Kumo uses sixteen.
+
 
 ## Lessons
