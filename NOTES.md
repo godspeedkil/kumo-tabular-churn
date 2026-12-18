@@ -110,5 +110,11 @@ At the paper's estimated 0.3 s per 1,000 rows, Kumo-L would need about five minu
 
 **Fitting time.** I badly overestimated how long everything would take. Kumo-L took 1.3 seconds instead of the predicted 15–30 seconds, and the 100-trial search across all five seeds took about six minutes instead of 50–150 minutes. Tuning LightGBM was nowhere near as expensive as I expected.
 
+**Kumo's flips were borderline, and Causilo didn't budge.** Kumo-L flipped 9 of 1,409 predictions (0.64%), slightly above my predicted 1–7. All nine were within 0.003 of the classification threshold, so the practical effect was small.
+
+Causilo didn't move at all, not even by floating-point noise on GPU. It sorts columns by their content before the model sees them. I expected something clever in the architecture, but it turned out to be a preprocessing step.
+
+Three runs in the original order gave identical probabilities for both models, so I didn't observe any run-to-run noise.
+
 
 ## Lessons
