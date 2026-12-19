@@ -107,7 +107,7 @@ def make_logistic_regression():
     return model.fit, predict
 
 
-def make_kumo_l(device_name):
+def make_kumo_l(device_name, estimator_batch_size):
     import sdm
 
     device = torch.device(device_name)
@@ -138,6 +138,7 @@ def make_kumo_l(device_name):
                 x=context,
                 y=target,
                 num_estimators=16,
+                estimator_batch_size=estimator_batch_size,
                 generator=generator,
             )
 
@@ -172,9 +173,9 @@ def make_causilo(device_name):
     return model.fit, predict
 
 
-def make_model(name, device):
+def make_model(name, device, estimator_batch_size=1):
     if name == "kumo-l":
-        return make_kumo_l(device)
+        return make_kumo_l(device, estimator_batch_size)
     if name == "causilo":
         return make_causilo(device)
 
@@ -245,6 +246,7 @@ def main():
     parser.add_argument("--batch-repeats", type=int, default=5)
     parser.add_argument("--large-batch-rows", type=int, default=10000)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--estimator-batch-size", type=int, default=1)
     args = parser.parse_args()
 
     output = RESULTS / "serving"
@@ -273,7 +275,7 @@ def main():
 
         # Include model loading in startup time.
         start = time.perf_counter()
-        fit, predict = make_model(args.model, args.device)
+        fit, predict = make_model(args.model, args.device, args.estimator_batch_size)
         fit(X_train, y_train)
         synchronize()
         startup_s = time.perf_counter() - start
@@ -329,8 +331,11 @@ def main():
 
     difference = np.abs(single_probabilities - test_probabilities[: args.calls])
 
+    model_name = args.model
+    if args.estimator_batch_size != 1:
+        model_name = f"{args.model}-batch{args.estimator_batch_size}"
     result = {
-        "model": args.model,
+        "model": model_name,
         "device": args.device,
         "run": args.run,
         "cpu_threads": CPU_THREADS,
@@ -352,7 +357,7 @@ def main():
         "ram_peak_mb": peak_ram_mb(),
     }
 
-    name = f"{args.model}_{args.device}_run{args.run}"
+    name = f"{model_name}_{args.device}_run{args.run}"
     (output / f"{name}.json").write_text(json.dumps(result, indent=2))
 
     latency = pd.DataFrame(
