@@ -124,5 +124,7 @@ Three runs in the original order gave identical probabilities for both models, s
 
 **Causilo needed more GPU memory than Kumo-L.** After fitting, PyTorch had allocated 3.34 GiB for Causilo versus 1.60 GiB for Kumo-L. During batch inference, memory peaked at 9.81 GiB and 3.01 GiB, respectively. I wasn't expecting that given Causilo uses four estimators and Kumo uses sixteen.
 
+**One setting cut Kumo-L's single-customer time from 539 ms to 90 ms.** By default, Kumo runs its 16 estimators one at a time. Running all 16 together (`estimator_batch_size=16`) made a single customer 6 times faster, and running 4 at a time got to 169 ms. Accuracy didn't change. The cost was GPU memory: the single-row peak went from 1.9 GB to 3.2 GB. It didn't help large batches, where 10,000 rows took about the same time either way.
+
 
 ## Lessons

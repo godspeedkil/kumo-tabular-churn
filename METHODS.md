@@ -78,7 +78,7 @@ Scope: Kumo-L and Causilo 1.5 on GPU and CPU. Logistic regression and LightGBM (
 - CPU runs use 8 threads, and the GPU is hidden from the process. Kumo-L and Causilo run in FP32 on CPU.
 - Startup time (loading the weights and processing the training split) is recorded separately, and is not part of latency.
 - Every run recomputes the test AUC and compares its single-row predictions with its batch predictions, to confirm the served model is the one from the accuracy runs.
-- Follow-up, added 2026-12-18 after the first serving results: Kumo-L on GPU with `estimator_batch_size` set to 4 and to 16, the setting NVIDIA's acceleration guide suggests for small tables. By default, the 16 estimators run one at a time. Everything else is unchanged.
+- Follow-up, added 2026-12-18 after the first serving results: Kumo-L on GPU with `estimator_batch_size` set to 4 and to 16, the setting NVIDIA's acceleration guide suggests for small tables. By default, the 16 estimators run one at a time. Everything else is unchanged. These runs were made in a separate session later the same day, with about 1.5 GB of GPU memory in use by other programs, against 1.1 GB during the main serving runs.
 
 ## Limitations
 
