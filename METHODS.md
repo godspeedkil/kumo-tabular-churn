@@ -10,7 +10,7 @@ The experimental protocol. See [NOTES.md](NOTES.md) for predictions and discussi
 - Cost per million comes from measured prediction throughput with the context already processed (cached where the model supports it), never from fit + predict timings or parameter-count estimates: (measured prediction seconds per million rows / 3,600) × hourly instance price, using dated on-demand cloud prices for named instance types, with the hardware reported next to each result.
 - Main cost comparison assumes a continuously running service with weights loaded; model loading and idle time are excluded and startup is reported separately.
 - Prices: AWS on-demand Linux instances in US East (N. Virginia), checked 2026-12-18. GPU runs use g6e.xlarge pricing ($1.861/h; one L40S with 48 GB, 4 vCPUs, 32 GiB RAM). CPU runs use c7i.4xlarge pricing ($0.714/h; 16 vCPUs, 32 GiB RAM), chosen because its 8 physical cores match the 8 threads used in the benchmark. I use the throughput from the largest batch measured for each configuration. I report two cost estimates: one for an already-running service, counting only prediction time, and one for a standalone job, including measured startup time and AWS's 60-second billing minimum. Neither accounts for instance boot, weight downloads, idle time, or redundancy.
-- Peak GPU memory (PyTorch's maximum allocated, which counts only the benchmark process) and peak process RAM are recorded for each configuration in the serving runs. GPU memory already in use by other programs is read from nvidia-smi before and after each run, and was about 1.1 GB during the serving runs.
+- Peak GPU memory (PyTorch's maximum allocated, which counts only the benchmark process) and peak process RAM are recorded for each configuration in the serving runs. GPU memory already in use by other programs is read from nvidia-smi before and after each run, and was about 1.1 GiB during the serving runs.
 
 ## Data
 
@@ -78,7 +78,7 @@ Scope: Kumo-L and Causilo 1.5 on GPU and CPU. Logistic regression and LightGBM (
 - CPU runs use 8 threads, and the GPU is hidden from the process. Kumo-L and Causilo run in FP32 on CPU.
 - Startup time (loading the weights and processing the training split) is recorded separately, and is not part of latency.
 - Every run recomputes the test AUC and compares its single-row predictions with its batch predictions, to confirm the served model is the one from the accuracy runs.
-- Follow-up, added 2026-12-18 after the first serving results: Kumo-L on GPU with `estimator_batch_size` set to 4 and to 16, the setting NVIDIA's acceleration guide suggests for small tables. By default, the 16 estimators run one at a time. Everything else is unchanged. These runs were made in a separate session later the same day, with about 1.5 GB of GPU memory in use by other programs, against 1.1 GB during the main serving runs.
+- Follow-up, added 2026-12-18 after the first serving results: Kumo-L on GPU with `estimator_batch_size` set to 4 and to 16, the setting NVIDIA's acceleration guide suggests for small tables. By default, the 16 estimators run one at a time. Everything else is unchanged. These runs were made in a separate session later the same day, with about 1.5 GiB of GPU memory in use by other programs, against 1.1 GiB during the main serving runs.
 
 ## Limitations
 

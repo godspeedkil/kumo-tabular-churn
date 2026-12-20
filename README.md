@@ -132,7 +132,7 @@ I used the same five stratified 80/20 splits of 7,043 customers for every model.
 
 Kumo-L beat default LightGBM by about 0.020 AUC. Ten tuning trials closed most of that gap. Going from 10 to 100 trials added another 0.0016 AUC and took the average tuning time from 15 to 74 seconds.
 
-![Mean ROC AUC versus median latency on a log scale. Tuned LightGBM scores one customer in 1.3 ms at 0.848 AUC. Causilo and default Kumo-L reach 0.853 at 59 and 539 ms.](results/churn/auc_vs_latency.png)
+![Mean ROC AUC versus median latency on a log scale. Tuned LightGBM scores one customer in 1.3 ms at 0.848 AUC. Causilo reaches 0.853 at 59 ms. Kumo-L reaches 0.853 at 539 ms by default, 169 ms with four estimators per batch, and 90 ms with 16.](results/churn/auc_vs_latency.png)
 
 Before the churn runs, I set 0.01 AUC as the smallest difference that would change my choice. Against 100-trial LightGBM, the [<img src="assets/icons/csv.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;paired 95% intervals](results/churn/paired.csv) were +0.0011 to +0.0078 for Kumo-L and +0.0007 to +0.0090 for Causilo. Both fit inside that margin. With five overlapping splits, those intervals are approximate.
 
@@ -142,7 +142,7 @@ Kumo-L and Causilo also had lower log loss on every split. Both averaged 0.407 a
 
 With the default settings on the 5090, Kumo-L took **539 ms to score one customer**. In roughly the same time, I could score **all 1,409 test customers** in one call (490 ms). For a single customer, even the CPU was faster at 398 ms.
 
-Kumo normally runs its 16 estimators one at a time. Setting `estimator_batch_size=4` in [<img src="assets/icons/python.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;`model.fit()`](scripts/serve.py) cut latency to 169 ms. Running all 16 together brought it down to **90 ms** without waiting for another customer's request. That's a **6x speedup**, though Kumo-L still took about 69 times as long as 100-trial LightGBM to score one customer.
+Kumo normally runs its 16 estimators one at a time. Setting `estimator_batch_size=4` in [<img src="assets/icons/python.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;`model.fit()`](scripts/serve.py) cut latency to 169 ms. Running all 16 together brought it down to **90 ms** without waiting for another customer’s request. That’s a **6× speedup** with the same 0.8595 AUC on this split, though Kumo-L still took about 69 times as long as 100-trial LightGBM to score one customer.
 
 I report the median of three run medians, each based on 1,000 timed calls after 50 warm-ups. The clock starts with a one-row pandas DataFrame and stops when the churn probability is back on the CPU. [<img src="assets/icons/markdown.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Full timing protocol](METHODS.md#serving-protocol)
 
