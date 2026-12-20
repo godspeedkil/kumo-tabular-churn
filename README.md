@@ -140,9 +140,9 @@ Kumo-L and Causilo also had lower log loss on every split. Both averaged 0.407 a
 
 ### One customer at a time
 
-On the 5090, Kumo-L took **539 ms to score one customer**. In roughly the same time, I could score **all 1,409 test customers** in one call (490 ms). For a single customer, even the CPU was faster at 398 ms.
+With the default settings on the 5090, Kumo-L took **539 ms to score one customer**. In roughly the same time, I could score **all 1,409 test customers** in one call (490 ms). For a single customer, even the CPU was faster at 398 ms.
 
-By default, Kumo runs its 16 estimators one at a time. I set `estimator_batch_size` in [`model.fit()`](scripts/serve.py) to run four together and got 169 ms. Running all 16 together got me down to **90 ms**. That’s still one customer per request. All three settings gave 0.8595 AUC on this split, rounded to four decimals.
+Kumo normally runs its 16 estimators one at a time. Setting `estimator_batch_size=4` in [`model.fit()`](scripts/serve.py) cut latency to 169 ms. Running all 16 together brought it down to **90 ms** without waiting for another customer's request. That's a **6x speedup**, though Kumo-L still took about 69 times as long as 100-trial LightGBM to score one customer.
 
 I report the median of three run medians, each based on 1,000 timed calls after 50 warm-ups. The clock starts with a one-row pandas DataFrame and stops when the churn probability is back on the CPU. [Full timing protocol](METHODS.md#serving-protocol)
 
