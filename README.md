@@ -18,17 +18,17 @@ Could I skip tuning LightGBM and get the same accuracy with NVIDIA’s Kumo-L? O
 | Kumo-L, GPU | 0.853 | 539 ms (90 ms with estimator batching) | $0.07 | 1.3 s |
 | Causilo 1.5, GPU | 0.853 | 59 ms | $0.03 | 0.45 s |
 
-[AUC and fit time](results/churn/summary.csv) are averages across five splits. [Latency](results/churn/serving/summary.csv) and [batch cost](results/churn/serving/cost.csv) use the first split with models already loaded. LightGBM and logistic regression ran on CPU.
+[<img src="assets/icons/csv.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;AUC and fit time](results/churn/summary.csv) are averages across five splits. [<img src="assets/icons/csv.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Latency](results/churn/serving/summary.csv) and [<img src="assets/icons/csv.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;batch cost](results/churn/serving/cost.csv) use the first split with models already loaded. LightGBM and logistic regression ran on CPU.
 
 ## What the papers claim
 
 [NVIDIA](https://arxiv.org/abs/2611.23001) reports that Kumo improves from Small to Medium to Large, with Large ranking first on TabArena. The paper also reports that Kumo-L predicts 36× faster than LimiX-2 with the training context cached. [Nums AI](https://arxiv.org/abs/2612.08668) found that simply reordering the columns can change Kumo’s predictions.
 
-I recorded the reference numbers in [CLAIMS.md](CLAIMS.md) and my predictions in [NOTES.md](NOTES.md).
+I recorded the reference numbers in [<img src="assets/icons/markdown.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;CLAIMS.md](CLAIMS.md) and my predictions in [<img src="assets/icons/markdown.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;NOTES.md](NOTES.md).
 
 ## Setup
 
-RTX 5090 (32 GB), Intel Core Ultra 9 285K (8 threads for the churn runs), Ubuntu 24.04 under WSL2, Python 3.12.3, PyTorch 2.15 with CUDA 13.2. [Full environment and weight revisions](env/env.txt)
+RTX 5090 (32 GB), Intel Core Ultra 9 285K (8 threads for the churn runs), Ubuntu 24.04 under WSL2, Python 3.12.3, PyTorch 2.15 with CUDA 13.2. [<img src="assets/icons/text.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Full environment and weight revisions](env/env.txt)
 
 <details>
 <summary>Install dependencies and download the Telco data</summary>
@@ -55,7 +55,7 @@ git clone https://github.com/NVIDIA/structured-data-models.git third_party/struc
 git -C third_party/structured-data-models checkout 1a77692d6da4bcbdf8e4abfb3aafe6144f06407e
 ```
 
-The [data loader](src/telco.py) checks the CSV’s SHA-256 before reading it.
+The [<img src="assets/icons/python.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;data loader](src/telco.py) checks the CSV’s SHA-256 before reading it.
 
 </details>
 
@@ -99,7 +99,7 @@ python -m scripts.plot_churn
 <details>
 <summary>Run TabArena-Lite separately</summary>
 
-I used [NVIDIA’s benchmark harness](https://github.com/NVIDIA/structured-data-models/tree/1a77692d6da4bcbdf8e4abfb3aafe6144f06407e/benchmark/tabular) for one split per dataset. The [logs and exported results](results/claims/) cover all 51 datasets for each size. The saved command ends at `--subset`. I’ve reconstructed it below with `--subset lite`.
+I used [NVIDIA’s benchmark harness](https://github.com/NVIDIA/structured-data-models/tree/1a77692d6da4bcbdf8e4abfb3aafe6144f06407e/benchmark/tabular) for one split per dataset. The [<img src="assets/icons/folder.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;logs and exported results](results/claims/) cover all 51 datasets for each size. The saved command ends at `--subset`. I’ve reconstructed it below with `--subset lite`.
 
 ```bash
 (
@@ -118,11 +118,11 @@ I used [NVIDIA’s benchmark harness](https://github.com/NVIDIA/structured-data-
 
 | Claim | Verdict | What I found |
 | --- | --- | --- |
-| Larger Kumo models score higher | **Holds** | [Elo](results/claims/tabarena_leaderboard.csv) rose from 1,794.5 to 1,917.3 to 2,075.1. NVIDIA’s entries scored 1,794.7, 1,916.0, and 2,069.1. |
-| Kumo-L and LimiX-2 are close | **Consistent** | My run and NVIDIA’s published Kumo-L both [won 41%](results/claims/winrate_matrix.csv) of the Lite comparisons. The paper reports 49% across 816 splits. |
-| Column order changes Kumo’s predictions | **Holds on this split** | Across eight shuffles, [9 of 1,409 customers](results/churn/column_order/summary.csv) changed class at least once. All nine started within 0.003 of the 0.5 cutoff. Causilo’s probabilities stayed identical. |
+| Larger Kumo models score higher | **Holds** | [<img src="assets/icons/csv.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Elo](results/claims/tabarena_leaderboard.csv) rose from 1,794.5 to 1,917.3 to 2,075.1. NVIDIA’s entries scored 1,794.7, 1,916.0, and 2,069.1. |
+| Kumo-L and LimiX-2 are close | **Consistent** | My run and NVIDIA’s published Kumo-L both [<img src="assets/icons/csv.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;won 41%](results/claims/winrate_matrix.csv) of the Lite comparisons. The paper reports 49% across 816 splits. |
+| Column order changes Kumo’s predictions | **Holds on this split** | Across eight shuffles, [<img src="assets/icons/csv.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;9 of 1,409 customers](results/churn/column_order/summary.csv) changed class at least once. All nine started within 0.003 of the 0.5 cutoff. Causilo’s probabilities stayed identical. |
 
-I didn’t time LimiX-2 on my machine, so the 36× speedup remains untested. [CLAIMS.md](CLAIMS.md) lists the paper references. [DEVIATIONS.md](DEVIATIONS.md) covers the differences in splits, hardware, and fitting protocol.
+I didn’t time LimiX-2 on my machine, so the 36× speedup remains untested. [<img src="assets/icons/markdown.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;CLAIMS.md](CLAIMS.md) lists the paper references. [<img src="assets/icons/markdown.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;DEVIATIONS.md](DEVIATIONS.md) covers the differences in splits, hardware, and fitting protocol.
 
 ## Telco churn
 
@@ -134,7 +134,7 @@ Kumo-L beat default LightGBM by about 0.020 AUC. Ten tuning trials closed most o
 
 ![Mean ROC AUC versus median latency on a log scale. Tuned LightGBM scores one customer in 1.3 ms at 0.848 AUC. Causilo and default Kumo-L reach 0.853 at 59 and 539 ms.](results/churn/auc_vs_latency.png)
 
-Before the churn runs, I set 0.01 AUC as the smallest difference that would change my choice. Against 100-trial LightGBM, the [paired 95% intervals](results/churn/paired.csv) were +0.0011 to +0.0078 for Kumo-L and +0.0007 to +0.0090 for Causilo. Both fit inside that margin. With five overlapping splits, those intervals are approximate.
+Before the churn runs, I set 0.01 AUC as the smallest difference that would change my choice. Against 100-trial LightGBM, the [<img src="assets/icons/csv.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;paired 95% intervals](results/churn/paired.csv) were +0.0011 to +0.0078 for Kumo-L and +0.0007 to +0.0090 for Causilo. Both fit inside that margin. With five overlapping splits, those intervals are approximate.
 
 Kumo-L and Causilo also had lower log loss on every split. Both averaged 0.407 against 0.413 for 100-trial LightGBM. I’d look more closely at that difference if I were using churn probabilities to set a retention budget.
 
@@ -142,15 +142,15 @@ Kumo-L and Causilo also had lower log loss on every split. Both averaged 0.407 a
 
 With the default settings on the 5090, Kumo-L took **539 ms to score one customer**. In roughly the same time, I could score **all 1,409 test customers** in one call (490 ms). For a single customer, even the CPU was faster at 398 ms.
 
-Kumo normally runs its 16 estimators one at a time. Setting `estimator_batch_size=4` in [`model.fit()`](scripts/serve.py) cut latency to 169 ms. Running all 16 together brought it down to **90 ms** without waiting for another customer's request. That's a **6x speedup**, though Kumo-L still took about 69 times as long as 100-trial LightGBM to score one customer.
+Kumo normally runs its 16 estimators one at a time. Setting `estimator_batch_size=4` in [<img src="assets/icons/python.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;`model.fit()`](scripts/serve.py) cut latency to 169 ms. Running all 16 together brought it down to **90 ms** without waiting for another customer's request. That's a **6x speedup**, though Kumo-L still took about 69 times as long as 100-trial LightGBM to score one customer.
 
-I report the median of three run medians, each based on 1,000 timed calls after 50 warm-ups. The clock starts with a one-row pandas DataFrame and stops when the churn probability is back on the CPU. [Full timing protocol](METHODS.md#serving-protocol)
+I report the median of three run medians, each based on 1,000 timed calls after 50 warm-ups. The clock starts with a one-row pandas DataFrame and stops when the churn probability is back on the CPU. [<img src="assets/icons/markdown.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Full timing protocol](METHODS.md#serving-protocol)
 
 ### Batch throughput and cost
 
 With 10,000 rows per call, Kumo-L scored **7,445 customers per second**, Causilo 18,219, and 100-trial LightGBM 428,378. Running all 16 Kumo estimators together didn’t help here. Throughput dipped to 7,078 customers per second.
 
-At 7,445 rows per second, a million predictions take about 134 seconds. At [$1.861 per GPU hour](scripts/cost.py), that works out to seven cents. That assumes an AWS L40S (`g6e.xlarge`) can match my 5090. I used `c7i.4xlarge` pricing for CPU runs. Both rates are from December 18, 2026. The table excludes startup and idle time. [The cost file](results/churn/serving/cost.csv) also includes a one-off job with startup and a 60-second billing minimum.
+At 7,445 rows per second, a million predictions take about 134 seconds. At [<img src="assets/icons/python.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;$1.861 per GPU hour](scripts/cost.py), that works out to seven cents. That assumes an AWS L40S (`g6e.xlarge`) can match my 5090. I used `c7i.4xlarge` pricing for CPU runs. Both rates are from December 18, 2026. The table excludes startup and idle time. [<img src="assets/icons/csv.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;The cost file](results/churn/serving/cost.csv) also includes a one-off job with startup and a 60-second billing minimum.
 
 ### GPU memory
 
