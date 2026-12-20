@@ -128,3 +128,13 @@ Three runs in the original order gave identical probabilities for both models, s
 
 
 ## Lessons
+
+This was my first time reproducing a paper end to end. Most of my experience as an MLE has been working on proprietary models and infrastructure at large companies. A few things about doing this independently stood out to me.
+
+**Reproducing a result and reproducing a claim are two different things.** I got within 6 Elo of NVIDIA's published entries on the same TabArena-Lite splits, but I still can't tell you whether Kumo-L deserved first place on the original leaderboard. The comparison pool changed, and I couldn't recover the original one. Going into this, I underestimated how much of a benchmark result depends on things outside the model and its weights.
+
+**A fair comparison takes some familiarity with each model.** Had I stopped at default LightGBM, I would have overstated Kumo's accuracy advantage by roughly 4×. Had I stopped at default Kumo, I would have overstated its single-customer latency relative to what I could achieve with one setting by 6×. Both would have been legitimate measurements. Neither would have been a particularly useful comparison for someone deciding what to deploy.
+
+**There's a lot of shared context you take for granted at work.** In an internal experiment, I can point someone to a training job, a dataset, or an existing evaluation pipeline. Here I had to think about what someone cloning the repo six months from now would need to independently check my results. That's why I kept the split indices, individual predictions, tuning trials, raw latency measurements, and environment details. I'd like someone to be able to disagree with my analysis without having to rerun the entire experiment.
+
+**I'd decide what counts as a successful reproduction earlier next time.** I recorded the paper's reference values upfront, but I could have been more explicit about how far my setup could deviate from the original before a comparison stopped being meaningful. I did a better job of this with the churn experiment, where I defined the 0.01 AUC margin before running anything.

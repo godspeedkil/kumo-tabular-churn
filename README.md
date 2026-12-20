@@ -178,3 +178,9 @@ Causilo used more GPU memory despite running four estimators to Kumo’s 16. Aft
 I’d rerun the latency test on native Linux, try cuDF and `torch.compile` separately, and measure how long customers wait when requests arrive at the same time.
 
 I’d also repeat the comparison on more churn datasets, especially a private one. Telco has been public for years, and I can’t rule out either foundation model having seen it during pretraining.
+
+## AI disclosure
+
+I used generative AI to help refine the experimental design, review code
+and methodology, and check reproducibility. I ran the experiments locally and take
+responsibility for the results and conclusions.
